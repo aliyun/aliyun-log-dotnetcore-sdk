@@ -183,10 +183,6 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
 
                     var rawData = new byte[rawSize.Value];
                     var decoded = LZ4Codec.Decode(orignData, 0, orignData.Length, rawData, 0, rawData.Length);
-                    if (decoded != rawData.Length)
-                    {
-                        throw new InvalidOperationException($"LZ4 解压缩后的数据长度（{decoded}）与期望的原始大小（{rawData.Length}）不符。");
-                    }
                     return rawData;
                 }
 
