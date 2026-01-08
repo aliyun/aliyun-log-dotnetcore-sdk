@@ -37,7 +37,7 @@ using Aliyun.Api.LogService.Infrastructure.Authentication;
 using Aliyun.Api.LogService.Utils;
 using Google.Protobuf;
 using Ionic.Zlib;
-using LZ4;
+using K4os.Compression.LZ4;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
@@ -113,7 +113,7 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
         {
             var absUri = new Uri(new Uri("http://fa.ke"), uri);
             path = absUri.AbsolutePath;
-            query = absUri.ParseQueryString()
+            query = HttpUtility.ParseQueryString(absUri.Query)
                 .ToEnumerable()
                 .ToDictionary(kv => kv.Key, kv => kv.Value); // NOTE: Restricted mode, key cannot be duplicated.
         }
@@ -269,7 +269,10 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
                 case CompressType.Lz4:
                 {
                     this.SetCompressType("lz4");
-                    this.content = LZ4Codec.Encode(this.SerializedContent, 0, this.SerializedContent.Length);
+                    var maxLength = LZ4Codec.MaximumOutputSize(this.SerializedContent.Length);
+                    var compressed = new byte[maxLength];
+                    var compressedLength = LZ4Codec.Encode(this.SerializedContent, compressed, LZ4Level.L00_FAST);
+                    this.content = compressed.AsSpan(0, compressedLength).ToArray();
                     break;
                 }
 

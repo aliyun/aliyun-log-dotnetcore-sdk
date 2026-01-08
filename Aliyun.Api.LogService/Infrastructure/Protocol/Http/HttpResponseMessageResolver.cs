@@ -35,7 +35,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Aliyun.Api.LogService.Utils;
 using Ionic.Zlib;
-using LZ4;
+using K4os.Compression.LZ4;
 using Newtonsoft.Json;
 
 namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
@@ -181,7 +181,8 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
                         throw new ArgumentException($"{LogHeaders.BodyRawSize} is required when using [lz4] compress.");
                     }
 
-                    var rawData = LZ4Codec.Decode(orignData, 0, orignData.Length, rawSize.Value);
+                    var rawData = new byte[rawSize.Value];
+                    LZ4Codec.Decode(orignData, 0, orignData.Length, rawData, 0, rawSize.Value);
                     return rawData;
                 }
 

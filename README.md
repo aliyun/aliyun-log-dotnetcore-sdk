@@ -27,11 +27,11 @@
 
 | 功能 | 依赖 |
 | :-- | :-- |
-| Http | [Microsoft.AspNet.WebApi.Client &bull; 5.2.4](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Client/5.2.4) |
-| Json | [Json.Net &bull; 11.0.2](https://www.nuget.org/packages/Newtonsoft.Json/11.0.2) |
-| Protobuf | [Google.Protobuf &bull; 3.5.1](https://www.nuget.org/packages/Google.Protobuf/3.5.1) |
+| Http | [Microsoft.AspNet.WebApi.Client &bull; 6.0.0](https://www.nuget.org/packages/Microsoft.AspNet.WebApi.Client/6.0.0) |
+| Json | [Json.Net &bull; 13.0.3](https://www.nuget.org/packages/Newtonsoft.Json/13.0.3) |
+| Protobuf | [Google.Protobuf &bull; 3.29.3](https://www.nuget.org/packages/Google.Protobuf/3.29.3) |
 | Zlib | [Iconic.Zlib.NetStandard &bull; 1.0.0](https://www.nuget.org/packages/Iconic.Zlib.Netstandard/1.0.0) |
-| Lz4 | [lz4net &bull; 1.0.15.93](https://www.nuget.org/packages/lz4net/1.0.15.93) |
+| Lz4 | [K4os.Compression.LZ4 &bull; 1.3.8](https://www.nuget.org/packages/K4os.Compression.LZ4/1.3.8) |
 
 ## 安装
 
