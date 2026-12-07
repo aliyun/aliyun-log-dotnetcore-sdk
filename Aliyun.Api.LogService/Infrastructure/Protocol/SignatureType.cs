@@ -35,5 +35,10 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol
         /// HMAC-SHA1签名。
         /// </summary>
         HmacSha1,
+
+        /// <summary>
+        /// HMAC-SHA256签名。
+        /// </summary>
+        HmacSha256,
     }
 }

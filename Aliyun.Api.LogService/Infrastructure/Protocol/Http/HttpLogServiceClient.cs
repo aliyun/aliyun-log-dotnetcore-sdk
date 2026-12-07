@@ -65,7 +65,7 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
 
             var httpRequestMessage = requestBuilder
                 .Authenticate(credential)
-                .Sign(SignatureType.HmacSha1)
+                .Sign(SignatureType.HmacSha256)
                 .Build();
 
             if (outOfProject)

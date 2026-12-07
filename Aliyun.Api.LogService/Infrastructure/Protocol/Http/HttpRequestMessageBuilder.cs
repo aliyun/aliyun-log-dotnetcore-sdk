@@ -98,7 +98,7 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
         /// <summary>
         /// The signature type.
         /// </summary>
-        private SignatureType signatureType;
+        private SignatureType signatureType = SignatureType.HmacSha256;
 
         public HttpRequestMessageBuilder(HttpMethod method, String uri)
         {
@@ -331,9 +331,21 @@ namespace Aliyun.Api.LogService.Infrastructure.Protocol.Http
                     }
                 }
 
+                case SignatureType.HmacSha256:
+                {
+                    using (var hasher = new HMACSHA256(this.encoding.GetBytes(this.credential.AccessKey)))
+                    {
+                        this.SetSignatureMethod("hmac-sha256"); // This header must be set before generating sign source.
+                        var signSource = this.GenerateSignSource();
+                        var sign = hasher.ComputeHash(this.encoding.GetBytes(signSource));
+
+                        return sign;
+                    }
+                }
+
                 default:
                 {
-                    throw new ArgumentOutOfRangeException(nameof(this.signatureType), this.signatureType, "Currently only support [hmac-sha1] signature.");
+                    throw new ArgumentOutOfRangeException(nameof(this.signatureType), this.signatureType, "Unsupported signature type.");
                 }
             }
         }

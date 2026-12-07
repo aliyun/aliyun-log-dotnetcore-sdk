@@ -1,5 +1,9 @@
 # Aliyun LogServie SDK for .NET Core
 
+## 1.1.4
+
+* Change default V1 request signing algorithm from HMAC-SHA1 (`hmac-sha1`) to HMAC-SHA256 (`hmac-sha256`).
+
 ## 1.1.3
 
 ### 变更内容
